@@ -232,7 +232,7 @@ export function DashboardPage() {
           {reports && tab === 'daily' && reports.daily.stats.count > 0 && (
             <div className="card p-5">
               <h3 className="font-semibold text-slate-900">Readings on {formatLongDate(date)}</h3>
-              <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+              <ul className="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-4">
                 {TIME_SLOTS.map((slot) => {
                   const r = reports.daily.readings.find((x) => x.time_slot === slot);
                   return (
