@@ -123,3 +123,20 @@ After `npm run seed`:
 - **Password:** `Demo@1234`
 
 These are local demo credentials, not a hosted account.
+
+## Notes
+
+### Assumptions
+
+- Monthly reports cover the entire previous calendar month.
+- Each user can record only one reading per time slot per day. A PostgreSQL unique constraint enforces this even during concurrent requests.
+- Glucose readings must be whole numbers between 40 and 600 mg/dl.
+- Future reading dates are rejected using the configured server time zone (Asia/Kolkata by default).
+- The app records and summarizes glucose readings without providing medical advice.
+
+### Improvements with more time
+
+- Use HTTP-only cookie-based authentication and add password recovery.
+- Support individual user time zones.
+- Add end-to-end browser tests and automated CI checks.
+- Allow users to export their readings and reports as CSV.
