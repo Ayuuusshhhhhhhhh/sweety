@@ -33,7 +33,7 @@ Edit `server/.env` and replace `JWT_SECRET` with a strong random value. To gener
 node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
 ```
 
-**Option A — Docker (recommended):**
+**Docker :**
 
 ```powershell
 npm run db:up
@@ -43,13 +43,6 @@ npm run seed
 
 Docker starts PostgreSQL on port **5432** with development database `sweety` and isolated test database `sweety_test`. The example connection strings already match this setup.
 
-**Option B — Local PostgreSQL:** Create the user and databases, then set the connection strings in `server/.env` to match your installation:
-
-```sql
-CREATE ROLE sweety LOGIN PASSWORD 'sweety';
-CREATE DATABASE sweety OWNER sweety;
-CREATE DATABASE sweety_test OWNER sweety;
-```
 
 Then run:
 
@@ -130,23 +123,3 @@ After `npm run seed`:
 - **Password:** `Demo@1234`
 
 These are local demo credentials, not a hosted account.
-
-## Screenshots
-
-Screenshots of the app can be attached to the assignment submission. Suggested captures are the login page, dashboard with reports, add/edit reading form, and mobile layout.
-
-## Notes
-
-**Assumptions**
-
-- “Monthly” refers to the **entire previous calendar month**, not the selected month.
-- Only four predefined slots are available per day. The PostgreSQL `UNIQUE (user_id, reading_date, time_slot)` constraint prevents duplicate slots, including concurrent inserts.
-- Future dates are rejected for readings; report selections can show empty periods.
-- Dates remain `YYYY-MM-DD` values. The server uses `APP_TIMEZONE` for its definition of today.
-- Glucose readings must be whole numbers. This app records and summarizes values; it does not interpret them medically.
-
-**Improvements with more time**
-
-- More end-to-end browser tests and CI.
-- Secure httpOnly-cookie sessions and password recovery.
-- Per-user time zones and optional CSV export.
